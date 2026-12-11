@@ -506,14 +506,21 @@ function updateInsight() {
    13. MENAMPILKAN TABEL DATA
 ========================================= */
 
+
 function updateTable() {
     const data = getFilteredData();
 
     const kataKunci = searchData.value.toLowerCase();
 
-    const hasilPencarian = data.filter(item =>
-        item.kabupaten_kota.toLowerCase().includes(kataKunci)
-    );
+    // Mencari data berdasarkan nama kabupaten/kota
+    // sekaligus mengurutkan tahun terbaru ke terlama
+    const hasilPencarian = data
+        .filter(item =>
+            item.kabupaten_kota.toLowerCase().includes(kataKunci)
+        )
+        .sort((a, b) =>
+            Number(b.tahun_data) - Number(a.tahun_data)
+        );
 
     tableBody.replaceChildren();
 
